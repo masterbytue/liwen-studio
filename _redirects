@@ -1,2 +1,3 @@
 # CloudFlare Pages Redirects
-# No redirects needed for single-page site
+# fluid-src/ holds the sources of index.html for maintenance only; it is not meant to be served.
+/fluid-src/* / 301

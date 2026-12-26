@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <!--
+    砺文学术 · 单文件页面（墨 / 水 / 纸）
+    各段文案都在 HTML 里（表单的几句提示在页面逻辑脚本里），直接改文字即可。
+    样式全在 head 内的 style 块里；页面末尾的四段脚本依次是：Lenis（惯性滚动）、CurtainsJS（WebGL 平面）、
+    墨的流体背景、页面逻辑。没有 WebGL、禁用脚本或系统要求“减少动态效果”时，页面自动退回普通排版，内容不变。
+    Lenis 与 CurtainsJS 均为 MIT 许可，许可声明见各段脚本开头。
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>砺文学术 - 论文润色·考研辅导</title>
+  <meta
+    name="description"
+    content="砺文学术专注于学术论文润色与考研辅导，提供论文润色、查重降重、考研专业课辅导、开题报告辅导、毕业论文指导、SCI/SSCI发表辅导等专业服务。"
+  />
+  <meta name="keywords" content="论文润色,考研辅导,查重降重,开题报告,毕业论文,SCI发表,SSCI发表,学术论文" />
+  <meta name="author" content="砺文学术" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#06080d" />
+  <link rel="canonical" href="https://liwen-academic.pages.dev" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="砺文学术" />
+  <meta property="og:title" content="砺文学术 - 论文润色·考研辅导" />
+  <meta property="og:description" content="专注于学术论文润色与考研辅导的专业教育机构" />
+  <meta property="og:url" content="https://liwen-academic.pages.dev" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff4f2e'/%3E%3Crect x='4.5' y='4.5' width='23' height='23' rx='1.5' fill='none' stroke='%23fff6ee' stroke-width='1.5'/%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "砺文学术",
+    "alternateName": "Liwen Academic",
+    "url": "https://liwen-academic.pages.dev",
+    "description": "砺文学术专注于学术论文润色与考研辅导，提供论文润色、查重降重、考研专业课辅导、开题报告辅导、毕业论文指导、SCI/SSCI发表辅导等专业服务。",
+    "telephone": "+86-189-4716-9280",
+    "email": "xzx_happy@163.com",
+    "foundingDate": "2025",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CN",
+      "addressRegion": "山东省",
+      "addressLocality": "济南市",
+      "streetAddress": "历下区砺文学术"
+    },
+    "knowsAbout": ["论文润色", "考研专业课辅导", "论文查重降重", "开题报告辅导", "毕业论文指导", "SCI/SSCI发表辅导"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "导师团队是什么背景？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "团队成员均为高校硕博背景，来自各大高校的博士、硕士，发表SCI/SSCI/北大中文核心论文百余篇。每位导师都在各自领域拥有深厚的学术背景和丰富的教学经验。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "服务周期一般多长？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "标准润色72小时内交付，加急服务可当天完成。论文润色预计3-7天交付，论文查重降重预计2-5天交付，开题报告辅导预计5-7天交付。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何保护论文隐私？",
+        "acceptedAnswer": { "@type": "Answer", "text": "签署保密协议，全流程加密处理，信息安全有保障。" }
+      },
+      {
+        "@type": "Question",
+        "name": "费用如何计算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "毕业论文指导视论文篇幅定价，SCI/SSCI发表辅导视期刊级别定价。其他服务的费用可以通过咨询表单或客服热线了解。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "提交咨询后多久回复？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "提交后我们将在2小时内与您联系。如需即时咨询，欢迎拨打客服热线 189-4716-9280（周一至周日 9:00-21:00）。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+/*__STYLE__*/
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 墨：流体背景。鼠标、触摸和页面滚动都会搅动它。 -->
+  <canvas id="fluid" aria-hidden="true"></canvas>
+  <!-- 水：CurtainsJS 把页面里带 data-plane 的元素画成 WebGL 平面，画布固定在这一层。 -->
+  <div id="curtains" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <a class="brand blend" href="#home" aria-label="砺文学术首页">
+      <span class="seal" aria-hidden="true"><span>砺</span><span>文</span></span>
+      <span class="brand__text">
+        <span class="brand__name">砺文学术</span>
+        <span class="brand__en">Liwen Academic</span>
+      </span>
+    </a>
+    <nav class="site-nav blend" aria-label="主导航">
+      <svg class="nav__goo" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="nav-goo" x="-20%" y="-200%" width="140%" height="500%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+            <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo" />
+            <feColorMatrix in="goo" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.24 0" />
+          </filter>
+        </defs>
+      </svg>
+      <div class="nav__fluid" aria-hidden="true">
+        <span class="nav__blob nav__blob--dock"></span>
+        <span class="nav__blob nav__blob--drop"></span>
+      </div>
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">服务项目</a></li>
+        <li><a href="#advantages">优势亮点</a></li>
+        <li><a href="#cases">成功案例</a></li>
+      </ul>
+    </nav>
+    <div class="site-head__end">
+      <a class="btn btn--seal btn--sm" href="#contact">在线咨询</a>
+    </div>
+    <button class="menu-btn blend" type="button" aria-expanded="false" aria-controls="menu" aria-label="打开菜单">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" inert>
+    <nav aria-label="手机导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">服务项目</a></li>
+        <li><a href="#advantages">优势亮点</a></li>
+        <li><a href="#cases">成功案例</a></li>
+        <li><a href="#contact">在线咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============ 首屏 ============ -->
+    <section class="hero" id="home">
+      <div class="hero__body">
+        <p class="hero__motto layer">专业 · 权威 · 诚信</p>
+        <div class="hero__stage layer">
+          <div class="hero__title" data-plane="title" aria-hidden="true"></div>
+          <h1 class="hero__fallback split">砺文学术</h1>
+        </div>
+        <p class="hero__vertical layer">论文润色 · 考研辅导</p>
+        <div class="hero__lede layer">
+          <p>汇聚资深学术导师，为您的学术之路保驾护航。</p>
+          <p>让每一篇论文都展现专业水准，让每一次考研都有的放矢。</p>
+        </div>
+        <div class="hero__cta layer">
+          <a class="btn btn--seal" href="#contact">立即咨询</a>
+          <a class="btn btn--ghost" href="#services">了解服务</a>
+        </div>
+      </div>
+      <dl class="hero__ledger layer">
+        <div class="stat">
+          <dt>服务学员</dt>
+          <dd><span class="stat__num" data-count="500">500</span><span class="stat__suffix">+</span></dd>
+        </div>
+        <div class="stat">
+          <dt>好评率</dt>
+          <dd><span class="stat__num" data-count="98">98</span><span class="stat__suffix">%</span></dd>
+        </div>
+        <div class="stat">
+          <dt>发表核心期刊</dt>
+          <dd><span class="stat__num" data-count="50">50</span><span class="stat__suffix">+</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ 第一张纸：机构简介、服务项目 ============ -->
+    <div class="sheet">
+      <section class="about" id="about">
+        <header class="about__head">
+          <p class="eyebrow">ABOUT US</p>
+          <h2 class="about__title split">机构简介</h2>
+        </header>
+        <p class="about__body layer">
+          砺文学术成立于2025年，是一家专注于学术论文润色与考研辅导的专业教育机构。我们的团队由来自各大高校的博士、硕士组成，每位导师都在各自领域拥有深厚的学术背景和丰富的教学经验。
+        </p>
+        <figure class="quote layer">
+          <div class="quote__plane" data-plane="quote" aria-hidden="true"></div>
+          <blockquote class="quote__fallback">
+            <p>我们相信，每一份努力都值得被尊重，每一篇论文都值得被精雕细琢。</p>
+          </blockquote>
+        </figure>
+        <dl class="highlights">
+          <div class="highlight layer">
+            <dt><span class="highlight__index" aria-hidden="true">01</span>专业资质</dt>
+            <dd>团队成员均为高校硕博背景，发表SCI/SSCI/北大中文核心论文百余篇</dd>
+          </div>
+          <div class="highlight layer">
+            <dt><span class="highlight__index" aria-hidden="true">02</span>高效服务</dt>
+            <dd>标准润色72小时内交付，加急服务可当天完成</dd>
+          </div>
+          <div class="highlight layer">
+            <dt><span class="highlight__index" aria-hidden="true">03</span>隐私保护</dt>
+            <dd>签署保密协议，全流程加密处理，信息安全有保障</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="services" id="services">
+        <div class="services__sticky">
+          <div class="services__track">
+            <header class="services__intro">
+              <p class="eyebrow">OUR SERVICES</p>
+              <h2 class="services__title split">服务项目</h2>
+              <p class="services__lede">六项专业服务，覆盖论文写作、发表与考研备考。</p>
+              <div class="services__progress" aria-hidden="true"><span></span></div>
+            </header>
+
+            <article class="service">
+              <p class="service__note">预计3-7天交付</p>
+              <p class="service__index" aria-hidden="true">01</p>
+              <h3 class="service__name">论文润色</h3>
+              <p class="service__desc">专业学术编辑对论文进行语言润色、逻辑优化、结构调整，提升论文质量与发表成功率。</p>
+              <ul class="service__points">
+                <li>语言语法精修</li>
+                <li>学术表达优化</li>
+                <li>格式规范调整</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="paper_edit">咨询此服务</a>
+            </article>
+
+            <article class="service">
+              <p class="service__note">45分钟/课时</p>
+              <p class="service__index" aria-hidden="true">02</p>
+              <h3 class="service__name">考研专业课辅导</h3>
+              <p class="service__desc">针对考研学子提供专业课一对一辅导，梳理知识点、讲解真题、模拟测试。</p>
+              <ul class="service__points">
+                <li>名校学长学姐</li>
+                <li>个性化学习计划</li>
+                <li>真题精讲+模拟</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="exam_tutor">咨询此服务</a>
+            </article>
+
+            <article class="service">
+              <p class="service__note">预计2-5天交付</p>
+              <p class="service__index" aria-hidden="true">03</p>
+              <h3 class="service__name">论文查重降重</h3>
+              <p class="service__desc">使用专业查重系统定位重复内容，资深编辑帮您改写优化，降低重复率至合格范围。</p>
+              <ul class="service__points">
+                <li>权威查重系统</li>
+                <li>深度改写润色</li>
+                <li>降重至15%以下</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="paper_check">咨询此服务</a>
+            </article>
+
+            <article class="service">
+              <p class="service__note">预计5-7天交付</p>
+              <p class="service__index" aria-hidden="true">04</p>
+              <h3 class="service__name">开题报告辅导</h3>
+              <p class="service__desc">帮助理清研究思路，完善研究设计，规范开题报告撰写，提升开题答辩通过率。</p>
+              <ul class="service__points">
+                <li>研究方向梳理</li>
+                <li>文献综述指导</li>
+                <li>答辩技巧培训</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="thesis_proposal">咨询此服务</a>
+            </article>
+
+            <article class="service">
+              <p class="service__note">视论文篇幅定价</p>
+              <p class="service__index" aria-hidden="true">05</p>
+              <h3 class="service__name">毕业论文指导</h3>
+              <p class="service__desc">全程跟踪指导毕业论文写作，从选题到答辩各环节提供专业辅导与修改建议。</p>
+              <ul class="service__points">
+                <li>全程跟踪指导</li>
+                <li>多轮修改润色</li>
+                <li>答辩预演</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="graduation">咨询此服务</a>
+            </article>
+
+            <article class="service">
+              <p class="service__note">视期刊级别定价</p>
+              <p class="service__index" aria-hidden="true">06</p>
+              <h3 class="service__name">SCI/SSCI发表辅导</h3>
+              <p class="service__desc">帮助规划发表路径，指导实验设计、数据分析、论文撰写，提高国际期刊发表成功率。</p>
+              <ul class="service__points">
+                <li>期刊选择建议</li>
+                <li>全英文润色</li>
+                <li>投稿全程指导</li>
+              </ul>
+              <a class="service__cta" href="#contact" data-service="sci_publish">咨询此服务</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 优势亮点（回到墨色，流体在字后流动） ============ -->
+    <section class="advantages" id="advantages">
+      <header class="advantages__head layer">
+        <p class="eyebrow">WHY CHOOSE US</p>
+        <h2 class="advantages__title split">优势亮点</h2>
+      </header>
+      <ol class="merits">
+        <li class="merit">
+          <span class="merit__glyph" aria-hidden="true" data-speed="-1">专</span>
+          <div class="merit__text layer">
+            <p class="merit__index">01</p>
+            <h3 class="merit__name">专业师资</h3>
+            <p class="merit__body">高校博士硕士导师团队，多年学术研究与教学经验</p>
+          </div>
+        </li>
+        <li class="merit">
+          <span class="merit__glyph" aria-hidden="true" data-speed="1">品</span>
+          <div class="merit__text layer">
+            <p class="merit__index">02</p>
+            <h3 class="merit__name">品质保证</h3>
+            <p class="merit__body">严格质量管控，交付前多轮审核，确保每一份作品都达到高标准</p>
+          </div>
+        </li>
+        <li class="merit">
+          <span class="merit__glyph" aria-hidden="true" data-speed="-1">时</span>
+          <div class="merit__text layer">
+            <p class="merit__index">03</p>
+            <h3 class="merit__name">准时交付</h3>
+            <p class="merit__body">合理时间规划，标准服务72小时交付，加急服务当天完成</p>
+          </div>
+        </li>
+        <li class="merit">
+          <span class="merit__glyph" aria-hidden="true" data-speed="1">程</span>
+          <div class="merit__text layer">
+            <p class="merit__index">04</p>
+            <h3 class="merit__name">全程服务</h3>
+            <p class="merit__body">一对一专属顾问，7x24小时在线答疑，售后有保障</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 第二张纸：成功案例、常见问题 ============ -->
+    <div class="sheet sheet--last">
+      <section class="cases" id="cases">
+        <header class="cases__head layer">
+          <p class="eyebrow">SUCCESS CASES</p>
+          <h2 class="cases__title split">成功案例</h2>
+        </header>
+        <div class="cases__grid">
+          <article class="case layer">
+            <div class="case__plane" data-plane="sheet">
+              <img class="case__sheet" src="__SHEET_polish__" width="720" height="900" alt="" data-art="polish" decoding="async" />
+            </div>
+            <div class="case__info">
+              <p class="case__tags"><span class="case__mark">A</span><span class="case__cat">论文润色</span></p>
+              <h3 class="case__who">某高校硕士生</h3>
+              <p class="case__summary">硕士论文润色，语言表达更加规范，顺利通过答辩</p>
+              <p class="case__period"><span>服务周期</span><span>2周</span></p>
+            </div>
+          </article>
+          <article class="case layer">
+            <div class="case__plane" data-plane="sheet">
+              <img class="case__sheet" src="__SHEET_tutor__" width="720" height="900" alt="" data-art="tutor" decoding="async" />
+            </div>
+            <div class="case__info">
+              <p class="case__tags"><span class="case__mark">B</span><span class="case__cat">专业课辅导</span><span class="case__done">已完成</span></p>
+              <h3 class="case__who">某高校本科生</h3>
+              <p class="case__summary">专业课系统辅导，基础知识更加扎实，顺利参加考试</p>
+              <p class="case__period"><span>辅导周期</span><span>3个月</span></p>
+            </div>
+          </article>
+          <article class="case layer">
+            <div class="case__plane" data-plane="sheet">
+              <img class="case__sheet" src="__SHEET_check__" width="720" height="900" alt="" data-art="check" decoding="async" />
+            </div>
+            <div class="case__info">
+              <p class="case__tags"><span class="case__mark">C</span><span class="case__cat">查重降重</span><span class="case__done">已完成</span></p>
+              <h3 class="case__who">某高校硕士生</h3>
+              <p class="case__summary">毕业论文降重服务，查重率符合学校要求，顺利提交</p>
+              <p class="case__period"><span>服务周期</span><span>5天</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <header class="faq__head layer">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="faq__title split">常见问题</h2>
+          <p class="faq__lede">整理了大家最常问的几个问题。</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__index" aria-hidden="true">01</span>
+              <span class="faq__q">导师团队是什么背景？</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <div><p>团队成员均为高校硕博背景，来自各大高校的博士、硕士，发表SCI/SSCI/北大中文核心论文百余篇。每位导师都在各自领域拥有深厚的学术背景和丰富的教学经验。</p></div>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__index" aria-hidden="true">02</span>
+              <span class="faq__q">服务周期一般多长？</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <div><p>标准润色72小时内交付，加急服务可当天完成。论文润色预计3-7天交付，论文查重降重预计2-5天交付，开题报告辅导预计5-7天交付。</p></div>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__index" aria-hidden="true">03</span>
+              <span class="faq__q">如何保护论文隐私？</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <div><p>签署保密协议，全流程加密处理，信息安全有保障。</p></div>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__index" aria-hidden="true">04</span>
+              <span class="faq__q">费用如何计算？</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <div><p>毕业论文指导视论文篇幅定价，SCI/SSCI发表辅导视期刊级别定价。其他服务的费用可以通过咨询表单或客服热线了解。</p></div>
+            </div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__index" aria-hidden="true">05</span>
+              <span class="faq__q">提交咨询后多久回复？</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <div><p>提交后我们将在2小时内与您联系。如需即时咨询，欢迎拨打客服热线 189-4716-9280（周一至周日 9:00-21:00）。</p></div>
+            </div>
+          </details>
+        </div>
+        <aside class="faq__more layer">
+          <h3>还有其他问题？</h3>
+          <p>欢迎直接联系我们。</p>
+          <a class="btn btn--seal" href="tel:18947169280">189-4716-9280</a>
+          <p class="faq__hours">周一至周日 9:00-21:00</p>
+        </aside>
+      </section>
+    </div>
+
+    <!-- ============ 咨询联系（墨色） ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__intro">
+        <p class="eyebrow layer">CONTACT US</p>
+        <h2 class="contact__title split">咨询联系</h2>
+        <p class="contact__lede layer">留下您的需求，我们会尽快与您联系。</p>
+
+        <h3 class="contact__sub layer">立即预约咨询</h3>
+        <dl class="contact-list layer">
+          <div>
+            <dt>联系电话</dt>
+            <dd><a href="tel:18947169280">189-4716-9280</a><small>周一至周日 9:00-21:00</small></dd>
+          </div>
+          <div>
+            <dt>电子邮箱</dt>
+            <dd><a href="mailto:xzx_happy@163.com">xzx_happy@163.com</a></dd>
+          </div>
+          <div>
+            <dt>联系QQ</dt>
+            <dd><a href="https://wpa.qq.com/msgrd?v=3&amp;uin=946883902&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer">946883902</a></dd>
+          </div>
+          <div>
+            <dt>地址</dt>
+            <dd>山东省济南市历下区砺文学术</dd>
+          </div>
+        </dl>
+
+        <p class="contact__label layer">关注微信公众号</p>
+        <div class="wechat layer">
+          <button class="wechat__btn" type="button" id="copy-wechat" title="复制公众号名称">
+            <span data-copy-label>砺文 ManuscriptPro</span>
+            <span class="wechat__copy" aria-hidden="true"></span>
+          </button>
+          <span class="wechat__note">获取更多资讯</span>
+        </div>
+
+        <p class="contact__label layer">服务保障</p>
+        <ul class="assure">
+          <li class="layer"><span class="assure__tick" aria-hidden="true"></span><span><b>专业资质</b> · 团队成员均为高校硕博背景，发表SCI/SSCI/北大中文核心论文百余篇</span></li>
+          <li class="layer"><span class="assure__tick" aria-hidden="true"></span><span><b>高效服务</b> · 标准润色72小时内交付，加急服务可当天完成</span></li>
+          <li class="layer"><span class="assure__tick" aria-hidden="true"></span><span><b>隐私保护</b> · 签署保密协议，全流程加密处理，信息安全有保障</span></li>
+        </ul>
+      </div>
+
+      <form class="form layer" name="contact">
+        <h3 class="form__title">填写咨询信息</h3>
+        <div class="field">
+          <label for="field-name">您的姓名</label>
+          <input id="field-name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="field-phone">联系电话</label>
+          <input id="field-phone" name="phone" type="tel" placeholder="请输入您的手机号" autocomplete="tel" inputmode="tel" required />
+        </div>
+        <div class="field">
+          <label for="field-email">电子邮箱（选填）</label>
+          <input id="field-email" name="email" type="email" placeholder="请输入您的邮箱（选填）" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="field-service">咨询类型</label>
+          <select id="field-service" name="service_type">
+            <option value="">请选择服务类型</option>
+            <option value="paper_edit">论文润色</option>
+            <option value="exam_tutor">考研专业课辅导</option>
+            <option value="paper_check">论文查重降重</option>
+            <option value="thesis_proposal">开题报告辅导</option>
+            <option value="graduation">毕业论文指导</option>
+            <option value="sci_publish">SCI/SSCI发表辅导</option>
+            <option value="other">其他咨询</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="field-message">留言内容</label>
+          <textarea id="field-message" name="message" rows="4" placeholder="请简单描述您的需求..." required></textarea>
+        </div>
+        <noscript><p class="form__noscript">当前浏览器未启用 JavaScript，无法在线提交。您可以直接致电 189-4716-9280，或启用 JavaScript 后再试。</p></noscript>
+        <button class="btn btn--seal form__submit" type="submit" id="submit-button"><span data-submit-label>提交咨询</span></button>
+        <div class="form__status" id="form-status" hidden aria-live="polite">
+          <p class="notice notice--info" id="status-loading" hidden>正在提交...</p>
+          <p class="notice notice--success" id="status-success" hidden>感谢您的咨询！我们将尽快与您联系。</p>
+          <p class="notice notice--error" id="status-error" hidden>提交失败，请稍后重试。</p>
+        </div>
+        <aside class="tip">
+          <p class="tip__title">温馨提示</p>
+          <p class="tip__body">提交后我们将在2小时内与您联系。如需即时咨询，欢迎拨打客服热线。</p>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__grid">
+      <div class="foot-brand">
+        <a class="brand" href="#home" aria-label="砺文学术首页">
+          <span class="seal" aria-hidden="true"><span>砺</span><span>文</span></span>
+          <span class="brand__text">
+            <span class="brand__name">砺文学术</span>
+            <span class="brand__en">Liwen Academic</span>
+          </span>
+        </a>
+        <p class="foot-brand__desc">砺文学术致力于为广大学子提供专业、权威的学术论文润色与考研辅导服务。</p>
+        <p class="foot-brand__desc">我们相信，每一份努力都值得被尊重，每一篇论文都值得被精雕细琢。</p>
+        <p class="foot-meta">地址：山东省济南市历下区砺文学术</p>
+        <p class="foot-meta">微信公众号：砺文 ManuscriptPro</p>
+      </div>
+      <nav class="foot-col" aria-labelledby="footer-quick">
+        <h2 id="footer-quick">快速链接</h2>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#services">服务项目</a></li>
+          <li><a href="#advantages">优势亮点</a></li>
+          <li><a href="#cases">成功案例</a></li>
+          <li><a href="#contact">在线咨询</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-labelledby="footer-contact">
+        <h2 id="footer-contact">联系我们</h2>
+        <ul>
+          <li><a href="tel:18947169280">189-4716-9280</a></li>
+          <li><a href="mailto:xzx_happy@163.com">xzx_happy@163.com</a></li>
+          <li><a href="https://wpa.qq.com/msgrd?v=3&amp;uin=946883902&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer">QQ：946883902</a></li>
+          <li><a href="#contact">微信公众号</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-mark" aria-hidden="true">砺文学术</p>
+    <div class="site-foot__legal">
+      <p>© <span id="footer-year">2026</span> 砺文学术 版权所有</p>
+      <nav aria-label="Legal">
+        <ul>
+          <li><a href="#">隐私政策</a></li>
+          <li><a href="#">服务条款</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+/*__LENIS__*/
+  </script>
+  <script>
+/*__CURTAINS__*/
+  </script>
+  <script>
+/*__FLUID__*/
+  </script>
+  <script>
+/*__APP__*/
+  </script>
+</body>
+</html>
