@@ -1,9 +1,14 @@
 {
   "name": "liwen-academic",
-  "version": "1.0.0",
-  "description": "砺文学术官网 - 学术论文润色与考研辅导",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "砺文学术官网 - 学术论文润色与考研辅导（React + Vite + Glin UI）",
   "scripts": {
-    "start": "npx serve ."
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "keywords": [
     "论文润色",
@@ -12,5 +17,26 @@
     "教育服务"
   ],
   "author": "砺文学术",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@radix-ui/react-accordion": "^1.3.7",
+    "@radix-ui/react-slot": "^1.5.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
 }

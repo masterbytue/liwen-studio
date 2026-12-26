@@ -1,6 +1,10 @@
 # 依赖
 node_modules/
 
+# 构建产物
+dist/
+.prerender/
+
 # IDE
 .idea/
 .vscode/
@@ -13,3 +17,4 @@ Thumbs.db
 
 # 日志
 *.log
+npm-debug.log*
